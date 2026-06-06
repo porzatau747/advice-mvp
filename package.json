@@ -5,10 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:netlify": "next build",
     "start": "next start",
     "lint": "next lint",
     "prisma:generate": "prisma generate",
+    "prisma:generate:pg": "prisma generate --schema prisma/schema.postgres.prisma",
     "db:push": "prisma db push",
+    "db:push:pg": "prisma db push --schema prisma/schema.postgres.prisma",
     "seed": "tsx prisma/seed.ts",
     "build:product-feed": "python scripts/build-product-feed-from-excel.py",
     "import:products": "tsx scripts/import-products.ts data/products.csv",
@@ -23,6 +26,7 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.15.11",
     "@tailwindcss/postcss": "^4.1.17",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",

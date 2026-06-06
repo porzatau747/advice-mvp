@@ -39,7 +39,54 @@ STORE_NAME="Advice สามร้อยยอด"
 STORE_PHONE=
 ```
 
-หมายเหตุ: Phase 1 ใช้ SQLite ผ่าน Prisma เพื่อให้รัน local ได้ทันที ถ้าจะ production ค่อยย้ายเป็น PostgreSQL ใน Phase 2
+หมายเหตุ: Phase 1 ใช้ SQLite ผ่าน Prisma เพื่อให้รัน local ได้ทันที ถ้าจะ production ให้ใช้ Neon PostgreSQL ตามขั้นตอน Netlify ด้านล่าง
+
+## Deploy บน Netlify + Neon
+
+> สำคัญ: ถ้าเคยแคปหน้าจอที่มี connection string/รหัสผ่าน ให้กด `Reset password` ใน Neon แล้วใช้ connection string ใหม่ก่อน deploy จริง
+
+### Netlify Environment Variables
+
+ใส่ใน Netlify → Site configuration → Environment variables:
+
+```env
+DATABASE_URL=postgresql://...neon.../neondb?sslmode=require&channel_binding=require
+ADMIN_API_KEY=รหัสยาวสำหรับเข้า /admin
+TELEGRAM_BOT_TOKEN=token ของ bot
+TELEGRAM_CHAT_ID=chat id ที่รับ lead
+NEXT_PUBLIC_FACEBOOK_PAGE_URL=https://www.facebook.com/AdviceSamroiyod
+NEXT_PUBLIC_LINE_OA_URL=
+STORE_NAME=Advice สามร้อยยอด
+STORE_PHONE=
+```
+
+ห้าม commit ค่า secret จริงลง Git หรือส่งซ้ำในแชต
+
+### Build settings บน Netlify
+
+โปรเจคมี `netlify.toml` แล้ว โดย Netlify จะใช้ build command นี้:
+
+```bash
+npm run prisma:generate:pg && npm run build:netlify
+```
+
+คำสั่งนี้จะ generate Prisma Client ด้วย PostgreSQL schema แล้ว build Next.js
+
+### เตรียม Neon database ครั้งแรก
+
+บนเครื่อง local ให้ตั้ง `DATABASE_URL` เป็น connection string Neon ชุดใหม่ แล้วรัน:
+
+```bash
+npm run db:push:pg
+npm run import:products
+```
+
+หลังจากนั้น deploy Netlify ได้
+
+## Local vs Production schema
+
+- Local dev: `prisma/schema.prisma` ใช้ SQLite (`file:./dev.db`)
+- Production/Netlify: `prisma/schema.postgres.prisma` ใช้ PostgreSQL/Neon
 
 ## สร้าง database และ seed/import products
 
