@@ -10,6 +10,7 @@
     "prisma:generate": "prisma generate",
     "db:push": "prisma db push",
     "seed": "tsx prisma/seed.ts",
+    "build:product-feed": "python scripts/build-product-feed-from-excel.py",
     "import:products": "tsx scripts/import-products.ts data/products.csv",
     "test:logic": "tsx scripts/test-logic.ts",
     "test:admin-import": "tsx scripts/test-admin-import.ts"
