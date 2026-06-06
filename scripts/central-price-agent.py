@@ -68,21 +68,23 @@ def ensure_price_and_stock(args: argparse.Namespace) -> bool:
     print(f"max_price_age_days={args.max_price_age_days}")
     print(f"should_scrape_price={should_scrape}")
 
-    if should_scrape:
-        if not WEEKLY_SCRAPER.exists():
-            raise FileNotFoundError(f"Missing weekly scraper: {WEEKLY_SCRAPER}")
-        # The scraper intentionally scrapes every category. Give it a long timeout.
-        result = run(
-            ["npx", "tsx", "apps/scraping-worker/src/stock-scraper.ts"],
-            cwd=WEEKLY_ROOT,
-            timeout=args.scrape_timeout_minutes * 60,
-        )
-        log_path = LOG_DIR / f"branch-price-scrape-{datetime.now():%Y%m%d-%H%M%S}.log"
-        log_path.write_text((result.stdout or "") + "\n--- STDERR ---\n" + (result.stderr or ""), encoding="utf-8")
-        print(f"scrape_log={log_path}")
-        print_result("scrape", result)
-        if result.returncode != 0:
-            return False
+    if not WEEKLY_SCRAPER.exists():
+        raise FileNotFoundError(f"Missing weekly scraper: {WEEKLY_SCRAPER}")
+
+    mode = "all" if should_scrape else "stock"
+    # Stock is refreshed every run. Central price is refreshed only when cache is older than max_price_age_days.
+    result = run(
+        ["npx", "tsx", "apps/scraping-worker/src/stock-scraper.ts", f"--mode={mode}"],
+        cwd=WEEKLY_ROOT,
+        timeout=args.scrape_timeout_minutes * 60,
+    )
+    log_path = LOG_DIR / f"branch-{mode}-scrape-{datetime.now():%Y%m%d-%H%M%S}.log"
+    log_path.write_text((result.stdout or "") + "\n--- STDERR ---\n" + (result.stderr or ""), encoding="utf-8")
+    print(f"scrape_mode={mode}")
+    print(f"scrape_log={log_path}")
+    print_result("scrape", result)
+    if result.returncode != 0:
+        return False
 
     if not WEEKLY_PRICE.exists():
         raise FileNotFoundError(f"Price Excel not found after scrape/cache check: {WEEKLY_PRICE}")
