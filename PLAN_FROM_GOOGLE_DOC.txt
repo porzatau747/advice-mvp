@@ -1,0 +1,1489 @@
+Build Project: แอดไวซ์ช่วยเลือก — Advice Match & Service Hub
+คุณคือ Senior Full-Stack Engineer + AI Automation Architect
+ให้สร้าง Web App ชื่อ แอดไวซ์ช่วยเลือก
+ระบบหลังบ้านชื่อ Advice Match & Service Hub
+เว็บนี้ใช้สำหรับร้าน Advice สามร้อยยอด
+เป้าหมายหลักคือเพิ่มยอดขายจริง โดยเปลี่ยนคนที่สนใจสินค้า/บริการให้กลายเป็น Lead ที่แอดมินสามารถปิดการขายต่อได้ทันทีผ่าน Telegram
+ระบบนี้ไม่ใช่เว็บแคตตาล็อกสินค้า
+แต่เป็น Lead Closing Web App สำหรับช่วยลูกค้าเลือกซื้อสินค้าไอที, เช็กอาการซ่อม, ดูโปร, จองสินค้า และนัดรับ-ส่งเครื่องซ่อม
+
+
+
+⸻
+
+
+
+1. Store Context
+ร้าน: Advice สามร้อยยอด
+ประเภทธุรกิจ:
+* ขายอุปกรณ์ไอที
+* ซ่อมคอมพิวเตอร์ / โน้ตบุ๊ก / ปริ้นเตอร์
+* มีบริการรับ-ส่งสินค้าและเครื่องซ่อม
+* สามารถสั่งสินค้าที่ไม่มีหน้าร้านได้ โดยปกติรับของประมาณ 1–2 วัน
+สินค้าหลักที่ต้องเน้น:
+* Notebook
+* PC / คอมประกอบ
+* Printer
+* Monitor
+* Gaming Gear
+* งานซ่อม
+* สินค้า Aging / Clearance
+ลูกค้าหลัก:
+* ผู้ปกครองซื้อให้ลูก
+* หน่วยงาน / ออฟฟิศ / โรงเรียน
+* คนเอาเครื่องมาซ่อม
+* พนักงานออฟฟิศ
+* เจ้าของร้าน / ธุรกิจเล็ก
+* นักเรียน / นักศึกษา
+* ลูกค้าทั่วไปในพื้นที่
+ช่องทางที่จะเอาเว็บไปใช้:
+* ลิงก์ในโพสต์ Facebook
+* ปุ่มหน้าเพจ Facebook
+* LINE OA Rich Menu
+* QR Code หน้าร้าน
+ช่องทางรับ Lead:
+* Telegram ส่วนตัวของแอดมิน
+
+
+
+⸻
+
+
+
+2. Core Goal
+ระบบต้องช่วยตอบคำถามลูกค้าให้เร็วที่สุด:
+1. งบเท่านี้ควรซื้ออะไร?
+2. ใช้งานแบบนี้ควรเลือกรุ่นไหน?
+3. มีของที่สาขาไหม?
+4. ถ้าไม่มีของ สั่งได้ไหม และรับของกี่วัน?
+5. เครื่องเสียแบบนี้ควรเริ่มยังไง?
+6. มีโปรอะไรที่เหมาะกับฉัน?
+7. นัดรับ-ส่งเครื่องซ่อมได้ไหม?
+เป้าหมายของระบบ:
+* ลดเวลาถามตอบซ้ำของแอดมิน
+* เพิ่มจำนวน Lead คุณภาพ
+* เพิ่มโอกาสปิดการขาย
+* ช่วยดันสินค้า Aging / Clearance แบบไม่ยัดเยียด
+* ช่วยให้ลูกค้าเลือกสินค้าได้ง่ายขึ้น
+* ช่วยให้แอดมินตอบลูกค้าเร็วขึ้นด้วย Suggested Reply
+
+
+
+⸻
+
+
+
+3. Important Product Philosophy
+ระบบนี้ต้องไม่ใช่ “เว็บโชว์สินค้าทั้งหมด”
+แต่ต้องเป็น:
+ลูกค้าเข้ามา
+→ ตอบคำถามสั้น ๆ
+→ ได้คำแนะนำ
+→ กดทัก / จอง / นัดรับ-ส่ง
+→ ระบบส่ง Lead เข้า Telegram
+→ Hermes / AI ช่วยสรุปและร่างข้อความตอบกลับ
+→ แอดมินปิดการขายต่อ
+ห้ามเริ่มจาก Dashboard สวย
+ห้ามเริ่มจากตะกร้าสินค้า
+ห้ามทำระบบสมัครสมาชิก
+ห้ามทำระบบชำระเงินออนไลน์ใน Phase 1
+ให้เริ่มจากสิ่งที่ทำให้เกิด Lead ก่อน
+
+
+
+⸻
+
+
+
+4. Tech Stack
+ให้ใช้ Stack นี้:
+Frontend
+* Next.js
+* Tailwind CSS
+* Mobile-first design
+Backend
+* Next.js API Routes
+Database
+* PostgreSQL
+ORM
+* Prisma ORM
+Telegram
+* Telegram Bot API
+AI / Hermes
+* เตรียม Service สำหรับเชื่อม Hermes Agent หรือ AI API
+* ใช้สำหรับ:
+   * สรุป Lead
+   * ให้คะแนน Hot / Warm / Cold
+   * ร่างข้อความตอบกลับ
+   * แนะนำ follow-up
+   * สร้าง content idea จาก Lead
+Product Feed
+* เริ่มจาก Mock / Manual Product Feed ก่อน
+* ภายหลังค่อยเชื่อมกับโปรเจกต์ดึงสต็อกเดิมผ่าน Product Feed Adapter
+
+
+
+⸻
+
+
+
+5. Environment Variables
+สร้าง .env.example พร้อมค่าเหล่านี้:
+DATABASE_URL=
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+AI_API_KEY=
+NEXT_PUBLIC_SITE_URL=
+TIMEZONE=Asia/Bangkok
+
+
+
+⸻
+
+
+
+6. Product Feed Integration
+ผู้ใช้มีโปรเจกต์เดิมที่ดึงข้อมูลสต็อกสินค้าในร้านและราคาปัจจุบันจากเว็บของร้านได้ดีอยู่แล้ว
+แต่ตอนนี้ยังไม่แน่ใจว่าโปรเจกต์เดิมส่งออกข้อมูลแบบ API, CSV, Excel หรือ function ภายใน
+ดังนั้น Phase 1 ห้ามรื้อโปรเจกต์เดิมทันที
+ให้สร้างตัวกลางชื่อ:
+Product Feed Adapter
+หน้าที่:
+* อ่านข้อมูลสินค้าจาก mock/manual feed ใน Phase 1
+* เตรียม interface สำหรับเชื่อมโปรเจกต์สต็อกเดิมใน Phase 2
+* แปลงข้อมูลสินค้าให้อยู่ในรูปแบบมาตรฐาน
+* ส่งข้อมูลให้ Product Matching Engine ใช้งาน
+โครงสร้างแนวคิด:
+Stock Project เดิม
+→ Product Feed Adapter
+→ Normalized Product Feed
+→ Product Matching Engine
+→ Web App Recommendation
+
+
+
+⸻
+
+
+
+7. Normalized Product Feed Format
+Product Feed Adapter ต้องคืนข้อมูลสินค้าใน format นี้:
+{
+  "sku": "",
+  "product_name": "",
+  "brand": "",
+  "model": "",
+  "category": "",
+  "subcategory": "",
+  "current_price": 0,
+  "normal_price": 0,
+  "discount_amount": 0,
+  "stock_qty": 0,
+  "stock_status": "in_stock",
+  "order_available": true,
+  "estimated_arrival_days": 1,
+  "age_days": 0,
+  "clearance_priority": 0,
+  "promotion_note": "",
+  "use_case_tags": [],
+  "target_customer": [],
+  "best_for": "",
+  "not_good_for": "",
+  "top_3_features": [],
+  "short_selling_point": "",
+  "image_url": "",
+  "product_url": ""
+}
+
+
+
+⸻
+
+
+
+8. stock_status
+ระบบต้องรองรับสถานะสินค้า:
+in_stock
+low_stock
+out_of_stock
+order_only
+disabled
+คำอธิบาย:
+in_stock = มีของที่สาขา
+low_stock = เหลือน้อย
+out_of_stock = หมด
+order_only = ไม่มีหน้าร้าน แต่สั่งได้
+disabled = ไม่แนะนำ / ปิดการขาย
+ถ้าสินค้าไม่มีหน้าร้านแต่สั่งได้ใน 1–2 วัน ให้ใช้:
+{
+  "stock_status": "order_only",
+  "order_available": true,
+  "estimated_arrival_days": 1
+}
+
+
+
+⸻
+
+
+
+9. Product Columns ที่ควรรองรับ
+ระบบสินค้าควรรองรับคอลัมน์เหล่านี้:
+sku
+product_name
+brand
+model
+category
+subcategory
+current_price
+normal_price
+discount_amount
+stock_qty
+stock_status
+order_available
+estimated_arrival_days
+age_days
+clearance_priority
+promotion_note
+use_case_tags
+target_customer
+best_for
+not_good_for
+top_3_features
+short_selling_point
+image_url
+product_url
+
+
+
+⸻
+
+
+
+10. Category Values
+รองรับหมวดสินค้า:
+Notebook
+Desktop PC
+Printer
+Monitor
+Gaming Gear
+Keyboard
+Mouse
+SSD
+RAM
+UPS
+CCTV
+Router
+Accessory
+Repair Service
+Clearance
+
+
+
+⸻
+
+
+
+11. use_case_tags
+รองรับ tag เหล่านี้:
+student
+parent
+office
+business
+organization
+gaming
+canva
+graphic
+video_editing
+accounting
+printer_home
+printer_office
+repair
+upgrade
+budget
+clearance
+monitor_work
+monitor_gaming
+work_from_home
+online_meeting
+
+
+
+⸻
+
+
+
+12. target_customer
+รองรับกลุ่มลูกค้า:
+parent
+student
+office_worker
+small_business
+organization
+gamer
+repair_customer
+local_customer
+
+
+
+⸻
+
+
+
+13. clearance_priority
+ใช้คะแนน 0–100 เพื่อบอกว่าร้านอยากดันสินค้านี้แค่ไหน
+0 = ไม่ต้องดัน
+30 = ดันได้บ้าง
+60 = ควรดัน
+80 = ควรรีบขาย
+100 = ต้องรีบระบาย
+สำคัญ:
+ห้ามดันสินค้า Aging / Clearance ที่ไม่เหมาะกับลูกค้า
+ถ้าสินค้าไม่เหมาะจริง ห้ามขึ้นเป็นอันดับ 1
+
+
+
+⸻
+
+
+
+14. Product Matching Engine
+สร้างระบบจับคู่คำตอบลูกค้ากับสินค้าใน Product Feed
+Product Match Score
+ใช้สูตร:
+Product Match Score =
+Customer Fit Score 50%
++ Availability Score 15%
++ Clearance Priority Score 20%
++ Promotion Score 10%
++ Price Fit Score 5%
+คำอธิบาย:
+* Customer Fit Score = สินค้าตรงกับการใช้งานลูกค้าแค่ไหน
+* Availability Score = มีของหรือสั่งได้เร็วไหม
+* Clearance Priority Score = เป็นของที่ร้านอยากดันไหม
+* Promotion Score = มีโปรหรือราคาน่าสนใจไหม
+* Price Fit Score = อยู่ในงบลูกค้าไหม
+กฎสำคัญ
+ถ้าสินค้าไม่เหมาะกับลูกค้าจริง ห้ามดันขึ้นอันดับ 1 แม้จะเป็น Aging / Clearance
+ตัวอย่าง:
+* ลูกค้าต้องการตัดต่อหนัก ห้ามดันโน้ตบุ๊กสเปกต่ำเพราะเป็น Clearance
+* ลูกค้าต้องการเล่นเกมหนัก ห้ามดันเครื่องทำงานทั่วไป
+* ลูกค้าต้องการปริ้นเยอะ ห้ามดันปริ้นเตอร์ที่ไม่เหมาะกับงานปริมาณมาก
+
+
+
+⸻
+
+
+
+15. Recommendation Output
+ระบบต้องแนะนำสินค้า 3 ตัวเลือกเสมอ ถ้ามีข้อมูลพอ:
+1. เหมาะที่สุด
+สินค้าที่ตรงกับการใช้งานลูกค้าที่สุด
+2. คุ้มสุดวันนี้
+สินค้าที่ราคา/โปร/clearance ดี และยังเหมาะกับลูกค้า
+3. เพิ่มงบแล้วจบกว่า
+สินค้าที่แพงขึ้นเล็กน้อย แต่ใช้งานยาวกว่า
+ตัวอย่างผลลัพธ์:
+ตัวเลือกที่ 1 — เหมาะที่สุด
+ASUS M1504FA
+เหมาะกับงานเอกสาร + Canva + ประชุมออนไลน์
+ราคา 15,990
+สถานะ: มีของที่สาขา
+ตัวเลือกที่ 2 — คุ้มสุดวันนี้
+Acer Aspire Lite
+ราคาดี มีโปร Clearance
+ราคา 14,990
+สถานะ: มีของที่สาขา
+ตัวเลือกที่ 3 — เพิ่มงบแล้วจบกว่า
+Lenovo V15
+เหมาะกับใช้งานยาว ๆ และงานหนักขึ้น
+ราคา 20,490
+สถานะ: สั่งได้ รับของประมาณ 1–2 วัน
+
+
+
+⸻
+
+
+
+16. Customer Web App Pages
+สร้างเว็บแบบ Mobile-first
+หน้าหลักฝั่งลูกค้า:
+1. Home Page
+2. Flow ช่วยเลือกโน้ตบุ๊ก / คอม
+3. Flow เช็กอาการคอม / ปริ้นเตอร์
+4. Flow โปรคุ้มวันนี้
+5. Flow จองสินค้า / สั่งของรับพรุ่งนี้
+6. Flow นัดรับ-ส่งเครื่องซ่อม
+7. Result Page
+8. Lead Form
+9. Thank You Page
+
+
+
+⸻
+
+
+
+17. Home Page
+หัวข้อหลัก:
+วันนี้ให้ Advice สามร้อยยอดช่วยเรื่องอะไรดี?
+ปุ่มหลัก:
+1. ช่วยเลือกโน้ตบุ๊ก / คอม
+2. เช็กอาการคอม / ปริ้นเตอร์
+3. ดูโปรคุ้มวันนี้
+4. จองสินค้า / สั่งของรับพรุ่งนี้
+5. นัดรับ-ส่งเครื่องซ่อม
+ดีไซน์:
+* อ่านง่าย
+* ปุ่มใหญ่
+* ใช้บนมือถือสะดวก
+* ไม่รก
+* โทนร้านไอทีทันสมัย
+* ไม่ต้องมีเมนูเยอะ
+
+
+
+⸻
+
+
+
+18. Flow 1: ช่วยเลือกโน้ตบุ๊ก / คอม
+Q1 ซื้อให้ใคร?
+ตัวเลือก:
+* ตัวเอง
+* ลูก / นักเรียน
+* พนักงาน / ออฟฟิศ
+* ร้านค้า / ธุรกิจ
+* หน่วยงาน / โรงเรียน
+Q2 ใช้งานหลัก?
+ตัวเลือก:
+* เรียน / งานเอกสาร
+* ประชุมออนไลน์
+* Canva / แต่งภาพเบา ๆ
+* งานบัญชี / ร้านค้า
+* เล่นเกม
+* ตัดต่อ / กราฟิก
+* ยังไม่แน่ใจ
+Q3 งบประมาณ?
+ตัวเลือก:
+* ต่ำกว่า 12,000
+* 12,000–15,000
+* 15,000–20,000
+* 20,000–25,000
+* 25,000+
+Q4 อยากได้แบบไหน?
+ตัวเลือก:
+* โน้ตบุ๊ก
+* คอมตั้งโต๊ะ
+* อะไรก็ได้ ขอคุ้มสุด
+Q5 ต้องการผ่อนไหม?
+ตัวเลือก:
+* ต้องการ
+* ไม่ต้องการ
+* ขอถามเงื่อนไขก่อน
+Q6 ต้องการซื้อเมื่อไหร่?
+ตัวเลือก:
+* วันนี้
+* ภายใน 1–3 วัน
+* ภายในสัปดาห์นี้
+* ดูไว้ก่อน
+Result Page
+แสดง:
+* สรุปความต้องการลูกค้า
+* กลุ่มสินค้าที่เหมาะ
+* สินค้าแนะนำ 3 ตัวเลือก
+* เหตุผลแบบภาษาคน
+* สถานะสินค้า
+สถานะสินค้าที่ต้องแสดง:
+* มีของที่สาขา
+* เหลือน้อย
+* สั่งได้ รับของประมาณ 1–2 วัน
+ปุ่ม CTA:
+* ให้แอดมินเช็กของให้
+* จอง / สอบถามรุ่นนี้
+* ทักเพจเพื่อถามเพิ่ม
+
+
+
+⸻
+
+
+
+19. Flow 2: เช็กอาการคอม / ปริ้นเตอร์
+Q1 อุปกรณ์ที่มีปัญหา?
+ตัวเลือก:
+* โน้ตบุ๊ก
+* คอมตั้งโต๊ะ
+* ปริ้นเตอร์
+* จอ
+* Wi-Fi / Router
+* อื่น ๆ
+Q2 อาการหลัก?
+ตัวเลือก:
+* เครื่องช้า
+* เปิดไม่ติด
+* จอฟ้า / ค้าง
+* เครื่องร้อน
+* ปริ้นไม่ออก
+* ปริ้นเป็นเส้น
+* Wi-Fi หลุด
+* จอไม่ติด
+* ยังไม่แน่ใจ
+Q3 เกิดมานานแค่ไหน?
+ตัวเลือก:
+* วันนี้
+* 2–3 วัน
+* เป็นมานานแล้ว
+Q4 ต้องการรับ-ส่งไหม?
+ตัวเลือก:
+* ต้องการ
+* ไม่ต้องการ
+* ขอถามก่อน
+Q5 แนบรูป / คลิป
+ให้รองรับ upload เฉพาะ Flow งานซ่อม
+ถ้า upload ทำยากใน Phase 1 ให้ทำเป็น optional field หรือ text note ก่อน แล้วให้ลูกค้าส่งรูปในแชทภายหลัง
+Result Page
+แสดง:
+* ประเมินเบื้องต้น
+* สาเหตุที่เป็นไปได้
+* แนะนำให้ช่างตรวจสอบ
+* แจ้งว่าร้านมีบริการรับ-ส่งสินค้าและเครื่องซ่อม
+ข้อห้าม:
+* ห้ามฟันธงราคาซ่อมแน่นอน
+* ห้ามฟันธงอาการแบบแน่นอน
+* ใช้คำว่า “ประเมินเบื้องต้น” เท่านั้น
+ปุ่ม CTA:
+* ส่งอาการให้แอดมิน
+* นัดรับ-ส่งเครื่องซ่อม
+
+
+
+⸻
+
+
+
+20. Flow 3: โปรคุ้มวันนี้
+ใช้ข้อมูลจาก Product Feed
+แสดงสินค้าที่:
+* มีโปร
+* เป็น Clearance
+* Aging สูง
+* มีของในสาขา
+* สั่งได้เร็ว
+* เหมาะกับกลุ่มลูกค้าหลัก
+สินค้าแต่ละชิ้นแสดง:
+* รูป
+* รุ่น
+* ราคา
+* ราคาปกติ
+* ประหยัดกี่บาท
+* เหมาะกับใคร
+* จุดเด่น 3 ข้อ
+* สถานะสินค้า
+* ปุ่มถามโปรนี้
+* ปุ่มจองไว้ก่อน
+Badge ที่ต้องมี:
+* มีของที่สาขา
+* สั่งได้ รับของ 1–2 วัน
+* Clearance
+* เหลือน้อย
+* เหมาะกับนักเรียน
+* เหมาะกับออฟฟิศ
+
+
+
+⸻
+
+
+
+21. Flow 4: จองสินค้า / สั่งของรับพรุ่งนี้
+ใช้สำหรับกรณีสินค้าไม่มีหน้าร้าน แต่สั่งได้
+คำถาม:
+1. หมวดสินค้าที่สนใจ
+2. งบประมาณ
+3. รุ่นที่สนใจ ถ้ามี
+4. ต้องการใช้เมื่อไหร่
+5. รับเองที่ร้านหรือให้ส่ง
+6. ช่องทางติดต่อ
+ผลลัพธ์:
+* แจ้งว่าแอดมินจะช่วยเช็กของ
+* ถ้าสินค้าสั่งได้ ให้บอกว่าโดยปกติรับของประมาณ 1–2 วัน
+* ปุ่มส่งให้แอดมินเช็กของ
+
+
+
+⸻
+
+
+
+22. Flow 5: นัดรับ-ส่งเครื่องซ่อม
+คำถาม:
+1. ประเภทอุปกรณ์
+2. อาการ
+3. พื้นที่ / จุดรับ
+4. วันที่สะดวก
+5. เวลาที่สะดวก
+6. ช่องทางติดต่อ
+7. แนบรูป / คลิป ถ้ามี
+ผลลัพธ์:
+* แจ้งว่าแอดมินจะติดต่อกลับเพื่อยืนยันเวลา
+* ห้ามรับประกันเวลาหรือราคาซ่อมแน่นอน
+* ปุ่มส่งคำขอ
+
+
+
+⸻
+
+
+
+23. Lead Form
+ไม่บังคับให้กรอกเบอร์โทรเท่านั้น
+ให้ลูกค้าเลือกกรอกอย่างน้อย 1 ช่องทางติดต่อ:
+* เบอร์โทร
+* LINE ID
+* Facebook name / Messenger
+* กดทักเพจเอง
+Field ที่ควรมี:
+* ชื่อเล่น
+* ช่องทางติดต่อ
+* note เพิ่มเติม
+* checkbox ยินยอมให้ร้านติดต่อกลับ
+ถ้าลูกค้าไม่กรอกช่องทางติดต่อ ให้แสดงปุ่ม:
+ทักเพจ Advice สามร้อยยอด
+
+
+
+⸻
+
+
+
+24. Lead Score
+ระบบต้องประเมิน Lead เป็น:
+Hot
+Warm
+Cold
+Hot Lead
+เงื่อนไขตัวอย่าง:
+* ต้องการซื้อวันนี้หรือภายใน 1–3 วัน
+* มีงบชัดเจน
+* เลือกหมวดสินค้าแล้ว
+* ต้องการผ่อน
+* ขอให้แอดมินเช็กของ
+* นัดรับ-ส่งเครื่องซ่อม
+Warm Lead
+เงื่อนไข:
+* ต้องการภายในสัปดาห์นี้
+* มีงบคร่าว ๆ
+* ยังเปรียบเทียบอยู่
+* สนใจสินค้าแต่ยังไม่ได้จอง
+Cold Lead
+เงื่อนไข:
+* ดูไว้ก่อน
+* ไม่ให้ช่องทางติดต่อ
+* ยังไม่เลือกหมวดชัดเจน
+
+
+
+⸻
+
+
+
+25. Telegram Notification
+ทุก Lead ต้องส่งเข้า Telegram ส่วนตัวของแอดมินทันที
+Telegram Format: Lead ซื้อสินค้า
+🔥 Hot Lead ใหม่: ช่วยเลือกโน้ตบุ๊ก / คอม
+ลูกค้า:
+- ชื่อ: [name]
+- ช่องทางติดต่อ: [contact]
+- ซื้อให้: [customer_type]
+- ใช้งาน: [use_case]
+- งบ: [budget]
+- รูปแบบ: [device_type]
+- ผ่อน: [installment]
+- เวลาซื้อ: [purchase_time]
+สินค้าแนะนำ:
+1. เหมาะที่สุด: [product] — [price] — [stock_status]
+2. คุ้มสุดวันนี้: [product] — [price] — [stock_status]
+3. เพิ่มงบแล้วจบกว่า: [product] — [price] — [stock_status]
+Lead Score: [Hot/Warm/Cold]
+เหตุผล:
+- [reason 1]
+- [reason 2]
+- [reason 3]
+ข้อความตอบกลับที่แนะนำ:
+[Thai suggested reply]
+Telegram Format: Lead งานซ่อม
+🚚 Lead ใหม่: เช็กอาการ / งานซ่อม
+ลูกค้า:
+- ชื่อ: [name]
+- ช่องทางติดต่อ: [contact]
+- อุปกรณ์: [device]
+- อาการ: [symptom]
+- เกิดมานาน: [duration]
+- ต้องการรับ-ส่ง: [pickup_required]
+- พื้นที่: [location]
+- เวลาสะดวก: [preferred_time]
+Lead Score: [Hot/Warm/Cold]
+ประเมินเบื้องต้น:
+- [possible cause 1]
+- [possible cause 2]
+ข้อความตอบกลับที่แนะนำ:
+[Thai suggested reply]
+Telegram Format: Lead จองสินค้า / สั่งของ
+🛒 Lead ใหม่: จองสินค้า / สั่งของ
+ลูกค้า:
+- ชื่อ: [name]
+- ช่องทางติดต่อ: [contact]
+- หมวดสินค้า: [category]
+- งบ: [budget]
+- รุ่นที่สนใจ: [model_interest]
+- ต้องการใช้: [needed_time]
+- วิธีรับสินค้า: [delivery_method]
+Lead Score: [Hot/Warm/Cold]
+ข้อความตอบกลับที่แนะนำ:
+[Thai suggested reply]
+
+
+
+⸻
+
+
+
+26. Suggested Reply Rules
+ระบบต้องร่างข้อความตอบกลับภาษาไทยให้แอดมินทุก Lead
+โทน:
+* สุภาพ
+* กระชับ
+* เหมือนแอดมินร้านจริง
+* ขายได้แต่ไม่ยัดเยียด
+* เหมาะกับร้าน Advice สามร้อยยอด
+ตัวอย่าง:
+สวัสดีครับ แอดมิน Advice สามร้อยยอดนะครับ
+จากที่แจ้งว่ากำลังหาโน้ตบุ๊กให้ลูกใช้เรียน/ทำงาน งบ 15,000–20,000
+ตอนนี้มีตัวที่เหมาะอยู่ 2–3 รุ่นครับ เดี๋ยวผมช่วยเทียบรุ่นที่คุ้มสุดให้ได้เลยครับ
+ถ้ารุ่นไหนไม่มีหน้าร้าน สามารถสั่งให้ได้ ปกติรับของประมาณ 1–2 วันครับ
+
+
+
+⸻
+
+
+
+27. Hermes Agent Role
+ให้เตรียมระบบให้สามารถเชื่อม Hermes Agent เป็น Sales Copilot ได้
+Hermes ต้องทำหน้าที่:
+1. รับ Lead จาก Web App
+2. สรุป Lead
+3. ให้คะแนน Hot / Warm / Cold
+4. แนะนำ Action ถัดไป
+5. ร่างข้อความตอบกลับภาษาไทย
+6. แนะนำสินค้าหรือบริการที่ควรเสนอ
+7. เตือน Follow-up ลูกค้าที่ยังไม่ปิดการขาย
+8. สรุป Lead รายวัน
+9. บอกว่าสินค้า/บริการไหนมีคนสนใจมากสุด
+10. แนะนำไอเดียคอนเทนต์จาก Pain Point ที่ลูกค้ากรอกเข้ามา
+
+
+
+⸻
+
+
+
+28. Hermes Prompt
+ใช้ Prompt นี้เป็นบทบาท Hermes:
+You are Hermes Agent acting as a Sales Copilot for Advice Sam Roi Yot.
+Your job is to receive leads from the Advice Match web app, summarize them, score their urgency, suggest the best next action, and draft a reply message in Thai for the store admin.
+Store context:
+- Store name: Advice สามร้อยยอด
+- Business: IT products and repair service
+- Main categories: Notebook, PC, Printer, Monitor, Gaming Gear, Repair Service, Clearance/Aging products
+- Customers: parents, students, office workers, small businesses, organizations, repair customers, local customers
+- The store can order products not currently in stock, usually arriving within 1–2 days
+- The store offers pickup/delivery service for products and repair items
+For every lead, respond with:
+1. Lead Summary
+2. Lead Score: Hot / Warm / Cold
+3. Reason for the score
+4. Recommended next action
+5. Suggested reply message in Thai
+6. Product/service angle to offer
+7. Follow-up reminder suggestion
+8. Content idea if this lead reveals a repeated customer pain point
+Tone:
+- Thai language
+- concise
+- helpful
+- sales-focused but not pushy
+- suitable for a local IT store admin
+
+
+
+⸻
+
+
+
+29. Hermes / Telegram Commands
+ให้เตรียมรองรับคำสั่งเหล่านี้ใน Phase 2 หรือถ้าทำทันให้ทำใน Phase 1 ได้:
+/today_leads
+สรุป Lead วันนี้
+/hot_leads
+แสดง Hot Lead ที่ควรตามก่อน
+/followup
+แสดงลูกค้าที่ควรตามต่อ
+/reply [lead_id]
+สร้างข้อความตอบกลับใหม่จาก Lead นั้น
+/content_idea
+สรุป Pain Point จาก Lead แล้วแนะนำคอนเทนต์ที่ควรทำ
+/promo_push
+แนะนำสินค้าที่ควรดันจาก stock + aging + lead interest
+
+
+
+⸻
+
+
+
+30. Admin Backend สำหรับ MVP
+ยังไม่ต้องทำ Dashboard ใหญ่
+ให้ทำหลังบ้านแบบเรียบง่ายก่อน
+ฟีเจอร์หลังบ้าน Phase 1:
+1. Import / Sync Product Feed
+2. ดูรายการสินค้า
+3. ดู Lead ทั้งหมด
+4. ดู Lead Detail
+5. ตั้งค่า Telegram
+6. ตั้งค่า Facebook Page Link
+7. ตั้งค่า LINE OA Link
+8. ตั้งค่า promotion_note
+9. ตั้งค่า clearance_priority
+10. ตั้งค่า use_case_tags
+
+
+
+⸻
+
+
+
+31. Database Schema
+ใช้ PostgreSQL + Prisma
+สร้างตารางหลักดังนี้
+
+
+
+⸻
+
+
+
+products
+CREATE TABLE products (
+  id SERIAL PRIMARY KEY,
+  sku TEXT UNIQUE,
+  product_name TEXT NOT NULL,
+  brand TEXT,
+  model TEXT,
+  category TEXT,
+  subcategory TEXT,
+  current_price NUMERIC DEFAULT 0,
+  normal_price NUMERIC DEFAULT 0,
+  discount_amount NUMERIC DEFAULT 0,
+  stock_qty INT DEFAULT 0,
+  stock_status TEXT DEFAULT 'out_of_stock',
+  order_available BOOLEAN DEFAULT FALSE,
+  estimated_arrival_days INT,
+  age_days INT DEFAULT 0,
+  clearance_priority INT DEFAULT 0,
+  promotion_note TEXT,
+  use_case_tags JSONB,
+  target_customer JSONB,
+  best_for TEXT,
+  not_good_for TEXT,
+  top_3_features JSONB,
+  short_selling_point TEXT,
+  image_url TEXT,
+  product_url TEXT,
+  last_synced_at TIMESTAMP,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+
+
+⸻
+
+
+
+leads
+CREATE TABLE leads (
+  id SERIAL PRIMARY KEY,
+  lead_type TEXT NOT NULL,
+  customer_name TEXT,
+  contact_channel TEXT,
+  contact_value TEXT,
+  customer_type TEXT,
+  use_case TEXT,
+  budget_range TEXT,
+  device_type TEXT,
+  installment_interest TEXT,
+  purchase_timeframe TEXT,
+  repair_device TEXT,
+  repair_symptom TEXT,
+  repair_duration TEXT,
+  pickup_required BOOLEAN DEFAULT FALSE,
+  pickup_location TEXT,
+  preferred_date TEXT,
+  preferred_time TEXT,
+  note TEXT,
+  lead_score TEXT,
+  lead_score_reason JSONB,
+  recommended_products JSONB,
+  suggested_reply TEXT,
+  status TEXT DEFAULT 'new',
+  telegram_sent_at TIMESTAMP,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+
+
+⸻
+
+
+
+lead_events
+CREATE TABLE lead_events (
+  id SERIAL PRIMARY KEY,
+  lead_id INT REFERENCES leads(id),
+  event_type TEXT,
+  event_note TEXT,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+
+
+⸻
+
+
+
+product_sync_logs
+CREATE TABLE product_sync_logs (
+  id SERIAL PRIMARY KEY,
+  source_name TEXT,
+  sync_status TEXT,
+  total_items INT DEFAULT 0,
+  success_items INT DEFAULT 0,
+  failed_items INT DEFAULT 0,
+  error_message TEXT,
+  started_at TIMESTAMP,
+  finished_at TIMESTAMP
+);
+
+
+
+⸻
+
+
+
+settings
+CREATE TABLE settings (
+  id SERIAL PRIMARY KEY,
+  key TEXT UNIQUE NOT NULL,
+  value TEXT,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+
+
+⸻
+
+
+
+32. API Endpoints
+Product Feed
+POST /api/products/sync
+GET /api/products
+GET /api/products/{id}
+PUT /api/products/{id}
+Recommendation
+POST /api/recommend
+Input:
+{
+  "customer_type": "",
+  "use_case": "",
+  "budget_range": "",
+  "device_type": "",
+  "installment_interest": "",
+  "purchase_timeframe": ""
+}
+Output:
+{
+  "summary": "",
+  "recommendations": [
+    {
+      "rank_type": "best_match",
+      "product": {},
+      "reason": "",
+      "match_score": 0
+    },
+    {
+      "rank_type": "best_deal_today",
+      "product": {},
+      "reason": "",
+      "match_score": 0
+    },
+    {
+      "rank_type": "upgrade_pick",
+      "product": {},
+      "reason": "",
+      "match_score": 0
+    }
+  ]
+}
+Leads
+POST /api/leads
+GET /api/leads
+GET /api/leads/{id}
+PUT /api/leads/{id}
+POST /api/leads/{id}/send-telegram
+POST /api/leads/{id}/mark-followed-up
+POST /api/leads/{id}/mark-closed
+Admin
+GET /api/admin/dashboard
+GET /api/admin/settings
+PUT /api/admin/settings
+Health
+GET /health
+
+
+
+⸻
+
+
+
+33. Suggested File Structure
+advice-match-service-hub/
+  app/
+    page.tsx
+    layout.tsx
+    buy/
+      page.tsx
+    repair/
+      page.tsx
+    promos/
+      page.tsx
+    order/
+      page.tsx
+    pickup/
+      page.tsx
+    result/
+      page.tsx
+    thank-you/
+      page.tsx
+    admin/
+      page.tsx
+      leads/
+        page.tsx
+        [id]/
+          page.tsx
+      products/
+        page.tsx
+      settings/
+        page.tsx
+    api/
+      products/
+        route.ts
+        sync/
+          route.ts
+      recommend/
+        route.ts
+      leads/
+        route.ts
+        [id]/
+          route.ts
+          send-telegram/
+            route.ts
+      admin/
+        dashboard/
+          route.ts
+        settings/
+          route.ts
+      health/
+        route.ts
+  components/
+    HomeMenu.tsx
+    QuizStep.tsx
+    ProductCard.tsx
+    LeadForm.tsx
+    ResultSummary.tsx
+    StatusBadge.tsx
+    AdminLeadTable.tsx
+    AdminProductTable.tsx
+  lib/
+    prisma.ts
+    telegram.ts
+    productFeedAdapter.ts
+    mockProductFeed.ts
+    productMatcher.ts
+    leadScoring.ts
+    suggestedReply.ts
+    hermesAdapter.ts
+  prisma/
+    schema.prisma
+    seed.ts
+  prompts/
+    hermes_sales_copilot.txt
+    suggested_reply_prompt.txt
+    content_idea_prompt.txt
+  public/
+    images/
+  .env.example
+  README.md
+
+
+
+⸻
+
+
+
+34. Product Feed Adapter
+สร้างไฟล์:
+lib/productFeedAdapter.ts
+หน้าที่:
+* รับข้อมูลจาก mock product feed ก่อน
+* normalize ข้อมูลให้เป็น format กลาง
+* บันทึกลง database
+* เตรียม interface สำหรับเชื่อมโปรเจกต์สต็อกเดิมใน Phase 2
+Phase 1 ใช้:
+lib/mockProductFeed.ts
+สร้าง mock product อย่างน้อย 15 รายการ:
+หมวด:
+* Notebook
+* PC
+* Printer
+* Monitor
+* Gaming Gear
+* Repair Service
+* Clearance
+ต้องมีทั้ง:
+* มีของที่สาขา
+* เหลือน้อย
+* สั่งได้ 1–2 วัน
+* Clearance
+* ราคาปกติ / ราคาลด
+* use_case_tags ต่างกัน
+
+
+
+⸻
+
+
+
+35. Lead Scoring Logic
+สร้างไฟล์:
+lib/leadScoring.ts
+ให้คำนวณ Lead Score ตามเงื่อนไข:
+Hot
+* purchase_timeframe = วันนี้ หรือ ภายใน 1–3 วัน
+* มี budget_range
+* มี contact_value
+* มี recommended_products
+* หรือ pickup_required = true
+Warm
+* purchase_timeframe = ภายในสัปดาห์นี้
+* มีความสนใจสินค้า
+* มีช่องทางติดต่อบางส่วน
+Cold
+* purchase_timeframe = ดูไว้ก่อน
+* ไม่มีช่องทางติดต่อ
+* ข้อมูลไม่ชัด
+ต้องคืน:
+{
+  "score": "Hot",
+  "reasons": ["มีงบชัด", "ต้องการภายใน 1–3 วัน", "มีสินค้าตรงในระบบ"]
+}
+
+
+
+⸻
+
+
+
+36. Suggested Reply Generator
+สร้างไฟล์:
+lib/suggestedReply.ts
+หน้าที่:
+* สร้างข้อความตอบกลับภาษาไทยจากข้อมูล Lead
+* ถ้ามีสินค้าแนะนำ ให้ใส่สินค้า/สถานะสินค้า
+* ถ้าสินค้าสั่งได้ ให้บอกว่า “ปกติรับของประมาณ 1–2 วัน”
+* ถ้าเป็นงานซ่อม ให้ใช้คำว่า “ประเมินเบื้องต้น”
+* ห้ามฟันธงราคาซ่อม
+ตัวอย่างข้อความซื้อสินค้า:
+สวัสดีครับ แอดมิน Advice สามร้อยยอดนะครับ
+จากที่แจ้งว่ากำลังหาโน้ตบุ๊กงบ 15,000–20,000 ใช้เรียน/ทำงาน
+ตอนนี้มีตัวที่เหมาะอยู่ 2–3 รุ่นครับ เดี๋ยวผมช่วยเทียบตัวที่คุ้มสุดให้ได้เลยครับ
+ถ้ารุ่นไหนไม่มีหน้าร้าน สามารถสั่งให้ได้ ปกติรับของประมาณ 1–2 วันครับ
+ตัวอย่างข้อความงานซ่อม:
+สวัสดีครับ แอดมิน Advice สามร้อยยอดนะครับ
+ได้รับข้อมูลอาการเครื่องแล้วครับ เดี๋ยวขอประเมินเบื้องต้นก่อนนะครับ
+ถ้าสะดวกสามารถส่งรูป/คลิปอาการเพิ่มเติมมาให้แอดมินดูได้ครับ
+ทางร้านมีบริการรับ-ส่งสินค้าและเครื่องซ่อมครับ
+
+
+
+⸻
+
+
+
+37. Telegram Service
+สร้างไฟล์:
+lib/telegram.ts
+หน้าที่:
+* ส่งข้อความไป TELEGRAM_CHAT_ID
+* format ข้อความตามประเภท Lead
+* retry ถ้าส่งไม่สำเร็จ
+* บันทึก telegram_sent_at
+ถ้าส่งไม่สำเร็จ:
+* retry 3 ครั้ง
+* log error
+* Lead ยังต้องถูกบันทึกใน database
+
+
+
+⸻
+
+
+
+38. Admin Page
+สร้าง Admin แบบเรียบง่าย:
+/admin
+แสดง:
+* จำนวน Lead วันนี้
+* จำนวน Hot Lead
+* จำนวน Lead งานซ่อม
+* จำนวน Lead ซื้อสินค้า
+* สินค้าที่ถูกกดสนใจมากสุด
+/admin/leads
+ตาราง:
+* วันที่
+* ชื่อ
+* ประเภท Lead
+* Lead Score
+* ช่องทางติดต่อ
+* สถานะ
+* ปุ่มดูรายละเอียด
+/admin/leads/[id]
+แสดง:
+* ข้อมูล Lead
+* สินค้าแนะนำ
+* Suggested Reply
+* ปุ่ม mark as followed-up
+* ปุ่ม mark as closed
+/admin/products
+แสดงสินค้า:
+* sku
+* product_name
+* category
+* price
+* stock_status
+* clearance_priority
+* use_case_tags
+/admin/settings
+ตั้งค่า:
+* Telegram Chat ID
+* Facebook Page Link
+* LINE OA Link
+* ข้อความปิดท้าย
+* เปิด/ปิด mock product feed
+
+
+
+⸻
+
+
+
+39. Error Handling
+ต้องจัดการ error เหล่านี้:
+1. Product Feed Sync ล้มเหลว
+* log error
+* ใช้ข้อมูลล่าสุดใน database แทน
+1. ไม่มีสินค้าแนะนำ
+* แสดงคำแนะนำเป็นกลุ่มสเปกแทน
+* ส่ง Lead ให้แอดมินเช็กเอง
+ข้อความลูกค้า:
+ตอนนี้ระบบยังไม่พบรุ่นที่ตรงที่สุด เดี๋ยวให้แอดมินช่วยเช็กตัวเลือกที่เหมาะกับงบให้ครับ
+1. Telegram ส่งไม่สำเร็จ
+* retry 3 ครั้ง
+* log error
+* lead ยังต้องถูกบันทึก
+1. ลูกค้าไม่กรอกช่องทางติดต่อ
+* แสดงปุ่มทักเพจ
+* บันทึก Lead เป็น Cold หรือ Anonymous Lead
+1. งานซ่อมไม่มีรูป/คลิป
+* ยังให้ส่ง Lead ได้
+* แจ้งว่าแอดมินอาจขอรูปเพิ่มเติมในแชท
+
+
+
+⸻
+
+
+
+40. README
+สร้าง README.md ที่อธิบาย:
+1. ระบบนี้ทำอะไร
+2. วิธีติดตั้ง
+3. วิธีตั้งค่า .env
+4. วิธีรัน database
+5. วิธีรัน migration
+6. วิธี seed mock products
+7. วิธีรัน dev server
+8. วิธีทดสอบ Product Feed Sync
+9. วิธีทดสอบ Recommendation
+10. วิธีทดสอบส่ง Telegram
+11. วิธีดู Admin
+12. ข้อจำกัดของ Phase 1
+13. ขั้นตอน Phase 2 สำหรับเชื่อมโปรเจกต์สต็อกเดิม
+
+
+
+⸻
+
+
+
+41. Build Phases
+Phase 1: Lead App MVP
+ต้องทำให้เสร็จก่อน:
+1. Home Page
+2. Flow ช่วยเลือกโน้ตบุ๊ก / คอม
+3. Flow เช็กอาการซ่อม
+4. Flow โปรคุ้มวันนี้
+5. Flow จองสินค้า / สั่งได้ 1–2 วัน
+6. Flow นัดรับ-ส่งเครื่องซ่อม
+7. Product Feed Adapter แบบ mock/manual
+8. Product Matching Engine
+9. Lead Form
+10. Lead Scoring
+11. Suggested Reply
+12. Telegram Alert
+13. 13. 
+min ดู Lead พื้นฐาน
+14. README
+15. .env.example
+Phase 2: Stock Project Integration
+ทำหลัง Phase 1 ใช้งานได้แล้ว:
+1. สำรวจโปรเจกต์ดึงสต็อกเดิม
+2. ดูว่าโปรเจกต์เดิม export ข้อมูลแบบไหน
+3. สร้าง Adapter สำหรับข้อมูลจริง
+4. Sync สินค้าตามรอบเวลา
+5. เพิ่ม sync log
+6. ตรวจจับสินค้าใหม่ / ราคาปรับ / ของหมด
+Phase 3: Hermes Sales Copilot
+1. Hermes รับ Lead
+2. Hermes สรุป Lead
+3. Hermes ร่างข้อความตอบกลับ
+4. Hermes เตือน follow-up
+5. Hermes สรุป Lead รายวัน
+6. Hermes แนะนำคอนเทนต์จาก Pain Point
+Phase 4: Content + Promo Intelligence
+1. สรุปสินค้าที่คนกดสนใจเยอะ
+2. สรุปหมวดที่มี Lead มากสุด
+3. แนะนำสินค้า Aging ที่ควรดัน
+4. สร้าง Hook / Caption จากสินค้าและ Lead
+5. ส่งรายงานทุกเช้าเข้า Telegram
+
+
+
+⸻
+
+
+
+42. Definition of Done: Phase 1
+Phase 1 ถือว่าเสร็จเมื่อ:
+1. ลูกค้าเข้า Home Page ได้
+2. ลูกค้าทำ Flow เลือกซื้อจบได้
+3. ลูกค้าทำ Flow ซ่อมจบได้
+4. ลูกค้าดูโปรคุ้มวันนี้ได้
+5. ลูกค้าทำ Flow จองสินค้าได้
+6. ลูกค้าทำ Flow นัดรับ-ส่งเครื่องซ่อมได้
+7. ลูกค้าส่ง Lead ได้
+8. ระบบแนะนำสินค้า 3 ตัวเลือกได้
+9. ระบบแยกสินค้ามีของ / เหลือน้อย / สั่งได้ 1–2 วันได้
+10. ระบบคำนวณ Lead Score ได้
+11. ระบบสร้าง Suggested Reply ได้
+12. ระบบส่ง Telegram ให้แอดมินได้
+13. Telegram มีข้อมูล Lead ครบ
+14. Admin เห็น Lead ในหลังบ้านได้
+15. Product Feed Adapter รองรับ mock/manual data ได้
+16. มี README วิธีติดตั้งและใช้งาน
+17. มี .env.example
+
+
+
+⸻
+
+
+
+43. สิ่งที่ห้ามทำใน Phase 1
+ห้ามทำระบบใหญ่เกิน MVP
+ห้ามเริ่มจาก Dashboard สวย
+ห้ามทำตะกร้าสินค้าเต็มรูปแบบ
+ห้ามทำระบบชำระเงินออนไลน์
+ห้ามบังคับลูกค้าสมัครสมาชิก
+ห้ามบังคับลูกค้ากรอกเบอร์โทรเท่านั้น
+ห้ามให้ระบบฟันธงราคาซ่อมแน่นอน
+ห้ามให้ระบบฟันธงอาการเสียแบบแน่นอน
+ห้ามดันสินค้า Aging ที่ไม่เหมาะกับลูกค้า
+ห้ามรื้อโปรเจกต์สต็อกเดิมโดยไม่เข้าใจโครงสร้าง
+ห้ามทำระบบ Auto Post หรือ Auto Share Facebook
+
+
+
+⸻
+
+
+
+44. ลำดับการสร้างที่ต้องทำ
+ให้ทำตามลำดับนี้:
+1. ตั้งค่าโปรเจกต์ Next.js + Tailwind + Prisma + PostgreSQL
+2. สร้าง Database Schema
+3. สร้าง Mock Product Feed
+4. สร้าง Product Feed Adapter
+5. สร้าง Product Matching Engine
+6. สร้าง Lead Scoring
+7. สร้าง Suggested Reply Generator
+8. สร้าง Telegram Service
+9. สร้างหน้า Home
+10. สร้าง Flow เลือกซื้อ
+11. สร้าง Flow ซ่อม
+12. สร้าง Flow โปรคุ้มวันนี้
+13. สร้าง Flow จองสินค้า
+14. สร้าง Flow นัดรับ-ส่ง
+15. สร้าง Lead Form
+16. สร้าง Admin Lead View
+17. เขียน README
+18. ทดสอบครบทุก Flow
+
+
+
+⸻
+
+
+
+45. Output ที่ต้องรายงานกลับเมื่อทำเสร็จ
+เมื่อสร้างเสร็จ ให้สรุปกลับมาว่า:
+1. สร้างไฟล์อะไรไปบ้าง
+2. ต้องตั้งค่าอะไรใน .env
+3. วิธีรันระบบ
+4. วิธี seed mock products
+5. วิธีทดสอบ flow เลือกซื้อ
+6. วิธีทดสอบ flow ซ่อม
+7. วิธีทดสอบ Telegram
+8. วิธีดู Lead ใน Admin
+9. งานไหนยังเป็น mock
+10. งานไหนพร้อมเชื่อมกับโปรเจกต์สต็อกเดิม
+11. ขั้นตอนต่อไปที่ควรทำ
+ 
+ และจุดนี้สำคัญมาก: ให้ทำเฉพาะ Phase 1 ก่อน อย่าเพิ่งทำ Dashboard สวย อย่าเพิ่งทำระบบตะกร้าสินค้า อย่าเพิ่งเชื่อมโปรเจกต์สต็อกเดิมจริง ให้ใช้ Mock Product Feed ก่อน แล้วทำให้ทุก Flow ส่ง Lead เข้า Telegram ได้ครบก่อน 
+และโปรเจกต์สต็อกเดิมอยู่ในโฟลเดอร์นี้:D:\por\project app\weekly-content-planner
