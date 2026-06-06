@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import csv
 import re
 import sys
@@ -12,8 +13,10 @@ from typing import Any
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PRICE_FILE = Path(r"C:/Users/Advice_01/AppData/Local/hermes/cache/documents/doc_1846441694d9_ราคากลางร้าน.xlsx")
-DEFAULT_STOCK_FILE = Path(r"C:/Users/Advice_01/AppData/Local/hermes/cache/documents/doc_673861877d4b_รายงานสินค้าแยกคลัง_By_SN_Filtered.xlsx")
+DEFAULT_PRICE_FILE = ROOT / "data" / "prices.xlsx"
+DEFAULT_STOCK_FILE = ROOT / "data" / "stock.xlsx"
+FALLBACK_PRICE_FILE = Path(r"C:/Users/Advice_01/AppData/Local/hermes/cache/documents/doc_1846441694d9_ราคากลางร้าน.xlsx")
+FALLBACK_STOCK_FILE = Path(r"C:/Users/Advice_01/AppData/Local/hermes/cache/documents/doc_673861877d4b_รายงานสินค้าแยกคลัง_By_SN_Filtered.xlsx")
 
 PRODUCT_FIELDS = [
     "sku",
@@ -55,15 +58,29 @@ def to_number(value: Any) -> float | None:
         return None
 
 
+def resolve_input(path: Path, fallback: Path) -> Path:
+    if path.exists():
+        return path
+    if fallback.exists():
+        return fallback
+    raise FileNotFoundError(f"Missing Excel input: {path} (fallback also missing: {fallback})")
+
+
 def rows_from_xlsx(path: Path) -> list[dict[str, Any]]:
     wb = load_workbook(path, read_only=True, data_only=True)
     ws = wb[wb.sheetnames[0]]
     rows = list(ws.iter_rows(values_only=True))
     if not rows:
         return []
-    headers = [clean_text(h) for h in rows[0]]
+    header_idx = 0
+    for idx, raw in enumerate(rows[:20]):
+        values = [clean_text(v).lower() for v in raw]
+        if "code" in values:
+            header_idx = idx
+            break
+    headers = [clean_text(h) for h in rows[header_idx]]
     out = []
-    for raw in rows[1:]:
+    for raw in rows[header_idx + 1:]:
         row = {headers[i]: raw[i] if i < len(raw) else None for i in range(len(headers))}
         if clean_text(row.get("Code")):
             out.append(row)
@@ -294,7 +311,7 @@ def build(price_file: Path, stock_file: Path) -> tuple[list[dict[str, Any]], lis
             "clearancePriority": 0,
             "useCaseTags": infer_tags(category, itemtype, product_name, 0) + " สั่งของ ราคากลาง",
             "targetCustomer": target_customer(category),
-            "specs": f"Code {code}; Itemtype {itemtype}; ราคากลางจากไฟล์เดือนก่อน; Cost {baht(central.get('cost'))}",
+            "specs": f"Code {code}; Itemtype {itemtype}; ราคากลางจากไฟล์ cache ล่าสุด; Cost {baht(central.get('cost'))}",
             "imageUrl": "",
             "active": "true",
         })
@@ -380,8 +397,12 @@ def write_outputs(products: list[dict[str, Any]], enriched: list[dict[str, Any]]
 
 
 def main() -> int:
-    price_file = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_PRICE_FILE
-    stock_file = Path(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_STOCK_FILE
+    parser = argparse.ArgumentParser(description="Build Advice MVP product feed from central price and stock Excel files.")
+    parser.add_argument("price_file", nargs="?", default=str(DEFAULT_PRICE_FILE), help="Price Excel path (default: data/prices.xlsx)")
+    parser.add_argument("stock_file", nargs="?", default=str(DEFAULT_STOCK_FILE), help="Stock Excel path (default: data/stock.xlsx)")
+    args = parser.parse_args()
+    price_file = resolve_input(Path(args.price_file), FALLBACK_PRICE_FILE)
+    stock_file = resolve_input(Path(args.stock_file), FALLBACK_STOCK_FILE)
     products, enriched, report = build(price_file, stock_file)
     write_outputs(products, enriched, report)
     print(f"exported_products={len(products)}")

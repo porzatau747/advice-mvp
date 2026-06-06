@@ -4,22 +4,32 @@ import { PrismaClient } from '@prisma/client';
 import { parseProductsCsv } from '../src/lib/product-csv';
 
 const prisma = new PrismaClient();
+const CHUNK_SIZE = 500;
+
+function chunks<T>(items: T[], size: number) {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+}
 
 async function main() {
   const csvPath = resolve(process.argv[2] || 'data/products.csv');
   const csv = readFileSync(csvPath, 'utf-8');
   const products = parseProductsCsv(csv);
+  const batches = chunks(products, CHUNK_SIZE);
   let count = 0;
-  const skus: string[] = [];
-  for (const product of products) {
-    skus.push(product.sku);
-    await prisma.product.upsert({ where: { sku: product.sku }, update: product, create: product });
-    count += 1;
-  }
-  const deactivated = await prisma.product.updateMany({ where: { sku: { notIn: skus } }, data: { active: false } });
-  await prisma.syncLog.create({ data: { source: csvPath, status: 'success', message: `imported=${count};deactivated=${deactivated.count}` } });
+
+  await prisma.$transaction(async (tx) => {
+    await tx.product.deleteMany({});
+    for (const batch of batches) {
+      const result = await tx.product.createMany({ data: batch });
+      count += result.count;
+    }
+    await tx.syncLog.create({ data: { source: csvPath, status: 'success', message: `bulk_replaced=${count}` } });
+  }, { timeout: 120000 });
+
   console.log(`imported_products=${count}`);
-  console.log(`deactivated_products=${deactivated.count}`);
+  console.log('import_mode=bulk_replace');
 }
 
 main()

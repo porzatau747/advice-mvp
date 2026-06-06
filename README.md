@@ -103,6 +103,38 @@ npm run import:products
 data/products.csv
 ```
 
+## Central price sync agent
+
+ใช้เมื่อต้องให้ระบบดึงราคากลางจากเว็บหลังบ้านแบบอัตโนมัติ:
+
+```bash
+npm run sync:central-price
+```
+
+พฤติกรรม:
+
+- ใช้เครื่องมือเดิมจาก `D:/por/project app/weekly-content-planner/apps/scraping-worker/src/stock-scraper.ts`
+- ถ้า `weekly-content-planner/data/prices.xlsx` ยังใหม่กว่า 3 วัน จะใช้ไฟล์ cache เป็นราคากลางหลัก ไม่ scrape ใหม่
+- ถ้าไฟล์ราคากลางเก่ากว่า 3 วัน หรือใช้ `npm run sync:central-price:force` จะ scrape ทุกหมวดใหม่แบบ timeout ยาว
+- copy `prices.xlsx` และ `stock.xlsx` มาไว้ใน `data/`
+- export `data/central_prices.csv`, `data/products.csv`, `data/product_analysis_report.md`
+- ถ้าตั้ง `NEON_DATABASE_URL` หรือ `DATABASE_URL` เป็น PostgreSQL จะ push schema และ import products เข้า Neon
+
+ทดสอบแบบไม่ scrape/ไม่ import:
+
+```bash
+npm run sync:central-price:dry-run
+```
+
+ตั้งค่า local `.env` สำหรับ agent:
+
+```env
+NEON_DATABASE_URL=postgresql://...neon.../neondb?sslmode=require&channel_binding=require
+```
+
+> ถ้า local `DATABASE_URL` ยังเป็น SQLite ให้ใช้ `NEON_DATABASE_URL` แทน เพื่อไม่ทำให้ local dev พัง
+
+
 ## รัน dev server
 
 ```bash

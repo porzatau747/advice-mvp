@@ -14,6 +14,9 @@
     "db:push:pg": "prisma db push --schema prisma/schema.postgres.prisma",
     "seed": "tsx prisma/seed.ts",
     "build:product-feed": "python scripts/build-product-feed-from-excel.py",
+    "sync:central-price": "python scripts/central-price-agent.py",
+    "sync:central-price:dry-run": "python scripts/central-price-agent.py --dry-run",
+    "sync:central-price:force": "python scripts/central-price-agent.py --force-price-refresh",
     "import:products": "tsx scripts/import-products.ts data/products.csv",
     "test:logic": "tsx scripts/test-logic.ts",
     "test:admin-import": "tsx scripts/test-admin-import.ts"
