@@ -41,12 +41,19 @@ STORE_PHONE=
 
 หมายเหตุ: Phase 1 ใช้ SQLite ผ่าน Prisma เพื่อให้รัน local ได้ทันที ถ้าจะ production ค่อยย้ายเป็น PostgreSQL ใน Phase 2
 
-## สร้าง database และ seed mock products
+## สร้าง database และ seed/import products
 
 ```bash
 npx prisma generate
 npx prisma db push
 npm run seed
+npm run import:products
+```
+
+สินค้าใช้งานจริงรอบ MVP แก้ได้ที่:
+
+```text
+data/products.csv
 ```
 
 ## รัน dev server
@@ -66,6 +73,8 @@ Admin:
 ```text
 http://localhost:3000/admin
 ```
+
+ถ้าตั้ง `ADMIN_API_KEY` แล้ว ให้เปิด `/admin/login` และกรอกค่านั้นก่อนดู Lead
 
 ## ทดสอบ Recommendation API
 

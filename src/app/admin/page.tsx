@@ -1,6 +1,9 @@
+import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
+import { isAdminRequestAuthorized } from '@/lib/admin-auth';
 
 export default async function AdminPage() {
+  if (!(await isAdminRequestAuthorized())) redirect('/admin/login');
   const [products, leads, hotLeads, latestLeads] = await Promise.all([
     prisma.product.count({ where: { active: true } }),
     prisma.lead.count(),
