@@ -40,6 +40,9 @@ def age_days(path: Path) -> float | None:
 
 
 def run(cmd: list[str], cwd: Path, timeout: int, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+    executable = shutil.which(cmd[0], path=(env or os.environ).get("PATH"))
+    if executable:
+        cmd = [executable, *cmd[1:]]
     print("RUN", " ".join(cmd))
     return subprocess.run(cmd, cwd=str(cwd), text=True, capture_output=True, timeout=timeout, env=env)
 
@@ -151,7 +154,12 @@ def push_to_neon(args: argparse.Namespace) -> bool:
     gen = run(["npm", "run", "prisma:generate:pg"], ROOT, timeout=300, env=env)
     print_result("prisma_generate_pg", gen)
     if gen.returncode != 0:
-        return False
+        engine = ROOT / "node_modules" / ".prisma" / "client" / "query_engine-windows.dll.node"
+        combined = f"{gen.stdout}\n{gen.stderr}"
+        if "EPERM" in combined and engine.exists():
+            print("prisma_generate_pg_warning=eperm_file_lock_using_existing_client")
+        else:
+            return False
     push = run(["npm", "run", "db:push:pg"], ROOT, timeout=600, env=env)
     print_result("db_push_pg", push)
     if push.returncode != 0:
