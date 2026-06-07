@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-07T10:33:30Z",
+  "title": "Design System: Advice Match & Service Hub",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Advice Red",
+        "canonical": "#ef4444",
+        "tonalRamp": ["#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#ef4444", "#f87171", "#fca5a5", "#fee2e2"]
+      },
+      "neutral-bg": {
+        "role": "neutral",
+        "displayName": "Warm Off-white",
+        "canonical": "#f7f4ef",
+        "tonalRamp": ["#1c1917", "#292524", "#44403c", "#78716c", "#a8a29e", "#e7e5e4", "#f5f5f4", "#f7f4ef"]
+      },
+      "neutral-ink": {
+        "role": "neutral",
+        "displayName": "Stone Ink",
+        "canonical": "#18181b",
+        "tonalRamp": ["#09090b", "#18181b", "#27272a", "#3f3f46", "#52525b", "#71717a", "#a1a1aa", "#e4e4e7"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Hero Title",
+        "purpose": "หัวข้อหลักหน้าแรกขนาดใหญ่พิเศษ เด่นชัด สะดุดตา"
+      },
+      "body": {
+        "displayName": "Body prose",
+        "purpose": "ข้อความอธิบายสินค้า คำบรรยาย และรายละเอียดทั่วไป"
+      }
+    },
+    "shadows": [
+      {
+        "name": "ambient-glow",
+        "value": "0 14px 50px rgba(82, 58, 30, 0.08)",
+        "purpose": "สร้างมิติความลอยตัวอย่างอ่อนโยนให้กับการ์ดฟลอว์กรอกข้อมูล"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "ความเร็วในการเปลี่ยนสถานะการตอบสนองเริ่มต้น"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "ปุ่มหลักสีแดงสำหรับบันทึกส่งข้อมูล Lead หรือปุ่มคำกระตุ้นการตัดสินใจหลัก (CTA)",
+      "html": "<button class=\"ds-btn-primary\">เริ่มแนะนำสินค้า</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; background: #ef4444; color: #ffffff; border-radius: 999px; padding: 12.8px 18.4px; font-weight: 700; font-family: Arial, Helvetica, sans-serif; font-size: 1rem; border: none; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease; } .ds-btn-primary:hover { background: #dc2626; transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Soft Button",
+      "kind": "button",
+      "refersTo": "button-soft",
+      "description": "ปุ่มรองสีส้มอ่อนใช้เป็นปุ่มนำทางสำรอง หรือปุ่มเพื่อดูคำแนะนำเพิ่มเติม",
+      "html": "<button class=\"ds-btn-soft\">ดูสินค้าแนะนำ</button>",
+      "css": ".ds-btn-soft { display: inline-flex; align-items: center; justify-content: center; background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; border-radius: 999px; padding: 12.8px 18.4px; font-weight: 700; font-family: Arial, Helvetica, sans-serif; font-size: 1rem; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; } .ds-btn-soft:hover { background: #ffedd5; border-color: #fdba74; }"
+    },
+    {
+      "name": "Content Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "กล่องการ์ดเนื้อหารวมถึงตัวเลือกตอบคำถามที่แยกส่วนจากพื้นหลังสีครีม",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">ช่วยเลือกโน้ตบุ๊ก / คอม</h3><p class=\"ds-card-desc\">ตอบโจทย์งบ การใช้งาน และคนใช้จริง</p></div>",
+      "css": ".ds-card { border: 1px solid #e7dfd4; background: rgba(255,255,255,0.88); border-radius: 24px; box-shadow: 0 14px 50px rgba(82,58,30,0.08); padding: 24px; font-family: Arial, Helvetica, sans-serif; transition: transform 0.15s ease, box-shadow 0.15s ease; cursor: pointer; } .ds-card:hover { transform: translateY(-2px); box-shadow: 0 18px 60px rgba(82,58,30,0.12); } .ds-card-title { margin: 0; font-size: 1.125rem; font-weight: 900; color: #ef4444; } .ds-card-desc { margin: 8px 0 0 0; font-size: 0.85rem; color: #78716c; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "ช่องป้อนข้อมูลและข้อความสำหรับฟอร์มของลูกค้า",
+      "html": "<div class=\"ds-form-group\"><label class=\"ds-label\">ชื่อลูกค้า</label><input class=\"ds-input\" placeholder=\"เช่น คุณสมชาย\" /></div>",
+      "css": ".ds-form-group { font-family: Arial, Helvetica, sans-serif; } .ds-label { display: block; font-size: 0.9rem; font-weight: 700; color: #44403c; margin-bottom: 6.4px; } .ds-input { width: 100%; border-radius: 16px; border: 1px solid #e7dfd4; background: #ffffff; padding: 12.8px 15.2px; font-size: 1rem; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; } .ds-input:focus { border-color: #fdba74; box-shadow: 0 0 0 3px rgba(253, 186, 116, 0.2); }"
+    }
+  ]
+}
