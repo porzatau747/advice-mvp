@@ -12,3 +12,4 @@ prisma/dev.db-journal
 .DS_Store
 npm-debug.log*
 data/sync-logs/
+.codegraph/
